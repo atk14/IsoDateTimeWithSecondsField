@@ -47,6 +47,16 @@ In the corresponding API controller:
 
 The cleaned value in `$d["processed_since"]` is a normalized ISO date-time string (`YYYY-mm-dd HH:ii:ss`), e.g. `"2026-12-14 00:00:00"`.
 
+Special cases
+-------------
+
+It's possible to restrict the accepted range with `min_date` and `max_date`. Both accept a date or date-time string.
+
+    $this->add_field("processed_since", new IsoDateTimeWithSecondsField([
+      "min_date" => "2026-01-01",
+      "max_date" => "2026-12-31 23:59:59"
+    ]));
+
 Installation
 ------------
 

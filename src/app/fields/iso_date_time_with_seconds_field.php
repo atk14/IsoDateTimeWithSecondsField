@@ -4,12 +4,27 @@
  * Pokud prijme jenom datum, vrati i cas: 2011-01-22 -> 2011-01-22 00:00:00
  */
 class IsoDateTimeWithSecondsField extends CharField{
+
+	public $min_date;
+	public $max_date;
+
+
 	function __construct($options = array()){
 		$options = array_merge(array(
 			"null_empty_output" => true,
+			"min_date" => null, // 2012-01-01
+			"max_date" => null, // 2060-01-01
 		),$options);
 
+		$this->min_date = $options["min_date"];
+		$this->max_date = $options["max_date"];
+
 		parent::__construct($options);
+
+		$this->update_messages(array(
+			"min_date" => _("Date must not be older than %s"),
+			"max_date" => _("Date must not be newer than %s"),
+		));
 	}
 
 	function clean($value){
@@ -23,6 +38,14 @@ class IsoDateTimeWithSecondsField extends CharField{
 			$value!=date("Y-m-d H:i:s",$time)
 		){
 			return array(_("Ensure that this value is a valid date and time in ISO format (YYYY-mm-dd HH:ii:ss)"),null);
+		}
+
+		if($this->min_date && $time<strtotime($this->min_date)){
+			return array(sprintf($this->messages["min_date"],$this->min_date),null);
+		}
+
+		if($this->max_date && $time>strtotime($this->max_date)){
+			return array(sprintf($this->messages["max_date"],$this->max_date),null);
 		}
 
 		$date = date("Y-m-d H:i:s",$time);
