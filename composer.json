@@ -1,0 +1,25 @@
+{
+        "name": "atk14/iso-date-time-with-seconds-field",
+        "type": "library",
+        "description": "Form field validating and normalizing date and time values in ISO format (YYYY-mm-dd HH:ii:ss). It is intended to be used in ATK14 Forms.",
+        "keywords": ["date","datetime","time","form","forms","validation","atk14"],
+        "homepage": "https://github.com/atk14/IsoDateTimeWithSecondsField",
+        "license": ["MIT"],
+        "authors": [
+                {
+                        "name": "ATK14 Development Team",
+                        "homepage": "https://github.com/orgs/atk14/people"
+                }
+        ],
+        "require": {
+                "php": ">=7.1"
+        },
+        "require-dev": {
+                "atk14/tester": "*",
+                "atk14/forms": "dev-master",
+                "atk14/core": "dev-master"
+        },
+        "autoload": {
+                "classmap": ["src/app/fields"]
+        }
+}
