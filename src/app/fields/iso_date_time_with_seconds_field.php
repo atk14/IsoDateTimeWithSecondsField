@@ -1,13 +1,12 @@
 <?php
 /**
- * Prijima datum a cas ve formatu 2011-01-22 21:22:33.
- * Pokud prijme jenom datum, vrati i cas: 2011-01-22 -> 2011-01-22 00:00:00
+ * Accepts a date and time in the format 2011-01-22 21:22:33.
+ * If only a date is given, fills in the time as well: 2011-01-22 -> 2011-01-22 00:00:00
  */
 class IsoDateTimeWithSecondsField extends CharField{
 
 	public $min_date;
 	public $max_date;
-
 
 	function __construct($options = array()){
 		$options = array_merge(array(
