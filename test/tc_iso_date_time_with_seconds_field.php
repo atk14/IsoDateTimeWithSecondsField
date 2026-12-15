@@ -17,6 +17,16 @@ class TcIsoDateTimeWithSecondsField extends TcBase {
 		$this->assertEquals("Ensure that this value is a valid date and time in ISO format (YYYY-mm-dd HH:ii:ss)",$err_message);
 	}
 
+	function test_accepts_t_separator(){
+		$this->field = new IsoDateTimeWithSecondsField();
+
+		$value = $this->assertValid("2026-12-14T21:22");
+		$this->assertEquals("2026-12-14 21:22:00",$value);
+
+		$value = $this->assertValid("2026-12-14T21:22:33");
+		$this->assertEquals("2026-12-14 21:22:33",$value);
+	}
+
 	function test_min_date_and_max_date(){
 		$this->field = new IsoDateTimeWithSecondsField(array(
 			"min_date" => "2026-01-01",

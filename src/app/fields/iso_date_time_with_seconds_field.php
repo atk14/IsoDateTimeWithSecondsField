@@ -35,7 +35,9 @@ class IsoDateTimeWithSecondsField extends CharField{
 		if(
 			$value!=date("Y-m-d",$time) &&
 			$value!=date("Y-m-d H:i",$time) &&
-			$value!=date("Y-m-d H:i:s",$time)
+			$value!=date("Y-m-d H:i:s",$time) &&
+			$value!=date("Y-m-d\TH:i",$time) &&
+			$value!=date("Y-m-d\TH:i:s",$time)
 		){
 			return array(_("Ensure that this value is a valid date and time in ISO format (YYYY-mm-dd HH:ii:ss)"),null);
 		}

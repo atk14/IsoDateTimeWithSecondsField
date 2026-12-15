@@ -7,6 +7,8 @@ A form field validating that a value is a date and time in ISO format (`YYYY-mm-
 
 A value containing just a date (`YYYY-mm-dd`) or a date and time without seconds (`YYYY-mm-dd HH:ii`) is also accepted; the cleaned value is always normalized to the full `YYYY-mm-dd HH:ii:ss` format, with missing time parts filled with zeros.
 
+The date and time can be separated either by a space or by the ISO 8601 `T` separator (e.g. `2026-12-14T21:22:33`); the cleaned value always uses a space, regardless of which separator was used in the input.
+
 Basic usage
 -----------
 
